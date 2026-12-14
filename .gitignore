@@ -1,0 +1,10 @@
+# Rust build output
+/target/
+
+# Generated packages/executables
+/dist/
+
+# Editor / OS noise
+.DS_Store
+*.swp
+*~

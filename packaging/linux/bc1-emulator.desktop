@@ -1,0 +1,12 @@
+[Desktop Entry]
+Type=Application
+Name=BC–1 Emulator
+GenericName=CD Player
+Comment=Emulatore CD non ufficiale in stile Teenage Engineering
+Exec=bc1-emulator
+Icon=bc1-emulator
+Terminal=false
+Categories=AudioVideo;Audio;Player;
+Keywords=cd;player;audio;rip;scratch;varispeed;bc1;teenage-engineering;
+StartupNotify=true
+StartupWMClass=bc1-emulator

@@ -1,0 +1,19 @@
+Package: bc1-emulator
+Version: @VERSION@
+Section: sound
+Priority: optional
+Architecture: @ARCH@
+Maintainer: Matteo <matteo@localhost>
+Installed-Size: @SIZE@
+Depends: libc6 (>= 2.34), libgcc-s1, libgl1, libx11-6, libxkbcommon0, libxcb1, ffmpeg, alsa-utils, gvfs-backends, udisks2, eject, xdg-utils
+Recommends: gvfs
+Conflicts: bc1-rs
+Replaces: bc1-rs
+Description: BC–1 Emulator - emulatore CD non ufficiale
+ Emulatore di un lettore CD con interfaccia in stile Teenage Engineering BC–1:
+ trasporto, jog/scratch, varispeed in tempo reale, cue marker, repeat, tap
+ tempo, precaricamento delle tracce e rip in WAV.
+ .
+ Progetto non ufficiale, non affiliato a Teenage Engineering. L'audio viene
+ decodificato con ffmpeg e riprodotto via ALSA (aplay); i CD audio sono letti
+ tramite GVFS e i dischi dati montati con udisks2.

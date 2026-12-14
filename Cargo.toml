@@ -1,0 +1,10 @@
+[package]
+name = "bc1-emulator"
+version = "0.1.0"
+edition = "2021"
+description = "Unofficial BC-1 style CD player emulator (Rust)"
+license = "MIT"
+repository = "https://github.com/dekujfan-cpu/bc1-emulator"
+
+[dependencies]
+eframe = { version = "0.32.3", default-features = false, features = ["default_fonts", "glow", "x11"] }

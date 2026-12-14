@@ -1,0 +1,62 @@
+name: packages
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  linux:
+    name: Linux .deb
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build package
+        run: bash packaging/linux/build_deb.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bc1-emulator-linux-deb
+          path: dist/*.deb
+          if-no-files-found: error
+
+  windows:
+    name: Windows .exe
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Install MinGW (GNU toolchain + windres)
+        uses: msys2/setup-msys2@v2
+        with:
+          msystem: MINGW64
+          update: true
+          install: mingw-w64-x86-64-gcc
+          path-type: inherit
+      - name: Build executable
+        shell: msys2 {0}
+        run: |
+          rustup target add x86_64-pc-windows-gnu
+          bash packaging/windows/build_exe.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bc1-emulator-windows-exe
+          path: |
+            dist/*.exe
+            dist/*.zip
+          if-no-files-found: error
+
+  macos:
+    name: macOS .dmg
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Build app bundle and DMG
+        run: bash packaging/macos/build_dmg.sh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: bc1-emulator-macos-dmg
+          path: dist/*.dmg
+          if-no-files-found: error
